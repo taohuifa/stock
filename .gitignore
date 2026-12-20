@@ -13,5 +13,6 @@ reports/**
 .codebuddy/settings.local.json
 CODEBUDDY.local.md
 
-# 本机适配层：junction 指向用户级 skill，git 会当普通目录入库造成第二份副本
-.codebuddy/skills/stock-decision-brief/
+# 训练目录：入库事实源与模型代码，忽略一次性取数缓存
+training/models/shared-inputs/
+
