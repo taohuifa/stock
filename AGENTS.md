@@ -22,9 +22,12 @@
 | `reports/research/` | 模型测试 / 量化训练 / 巡检评估报告 | — |
 | `training/` | 训练数据与面板（原输入事实源 / 派生表 / 影子日志 / 无损快照） | `docs/spec/10-signal-scoring.md` §9 |
 | `.codebuddy/skills/` | **双平台共享技能层**（WorkBuddy 与 CodeBuddy 都读项目级 `.codebuddy/`）；`stock-decision-brief` 为指向用户级 skill 的目录联接，单一事实源不复制 | 本文件 §2 |
-| `.workbuddy/tmp/` | 每期取数脚本与原始数据（一次性，不进交付） | `docs/spec/01-analysis-workflow.md` |
+| `.workbuddy/tmp/` | 每期取数脚本与原始数据（一次性，不进交付）；160 个 `news*` 目录中 **107 个原输入快照只此一份**，清理前必须出清单确认 | `.workbuddy/tmp/README.md`；`docs/spec/01-analysis-workflow.md` |
 | `.workbuddy/memory/` | 项目长期记忆与当日日志 | `docs/README.md` |
 | `.workbuddy/automations/` | 自动化历史执行流水 | `docs/README.md` |
+| `.workbuddy/dist/` | 技能包分发产物（`quality-dividend-screening`） | `docs/reference/08-dividend-screening-skill.md` |
+
+> `.workbuddy/` 是平台私有运行时：顶层只保留 `memory/` `automations/` `tmp/` `dist/` 四个约定目录，散落文件一律归入 `tmp/`；目录名不要改，WorkBuddy 按这些名字读写。
 
 > 报告一律进 `reports/` 并按内容归 `daily/` / `screening/` / `research/`，不平铺在根；训练数据一律进 `training/`；工作区根目录的业务文件与目录只保留 `AGENTS.md`、`README.md`、`docs/`、`reports/`、`training/`、`.codebuddy/` 与 `.workbuddy/`。命名与存放细则见 `docs/spec/04-report-spec.md` 与 `reports/README.md`。
 

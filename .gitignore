@@ -1,8 +1,17 @@
 
 # 忽略流水记录
-.workbuddy/memory
+**/memory
+.workbuddy
+.codeboddy
 reports/**
 
 # 忽略所有临时文件
 **/tmp/**
+**/_**
 
+# 双平台私有配置（不进版本库）
+.codebuddy/settings.local.json
+CODEBUDDY.local.md
+
+# 本机适配层：junction 指向用户级 skill，git 会当普通目录入库造成第二份副本
+.codebuddy/skills/stock-decision-brief/
