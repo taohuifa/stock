@@ -1,0 +1,55 @@
+{
+ "enabled": false,
+ "method": "identity_cold_start",
+ "beta": 2.0,
+ "tau0": -0.5,
+ "tau1": 0.5,
+ "l2": 0.01,
+ "n_samples": 40,
+ "min_samples": 60,
+ "min_per_class": 8,
+ "class_counts": {
+  "看跌": 18,
+  "震荡": 10,
+  "看涨": 12
+ },
+ "brier": null,
+ "brier_baseline": null,
+ "ece": null,
+ "reliability": [],
+ "sample_source": "raw_inputs.csv + replayed_scores.csv",
+ "n_independent": 47,
+ "n_without_S": 7,
+ "by_kind": {
+  "us": {
+   "n": 20,
+   "labels": {
+    "看跌": 10,
+    "震荡": 5,
+    "看涨": 5
+   },
+   "gate_ok": false
+  },
+  "hk": {
+   "n": 16,
+   "labels": {
+    "看跌": 6,
+    "震荡": 4,
+    "看涨": 6
+   },
+   "gate_ok": false
+  },
+  "bank": {
+   "n": 4,
+   "labels": {
+    "看跌": 2,
+    "震荡": 1,
+    "看涨": 1
+   },
+   "gate_ok": false
+  }
+ },
+ "grouping_note": "docs/10 §9.3 要求按 kind 分组不得混算；此处仅报告分组门槛，未接管 enabled 判定（待规范确认）",
+ "fitted_at": null,
+ "notes": "样本不足，冷启动：不拟合、不伪造概率；每期落库并回填实况，达标后自动启用"
+}

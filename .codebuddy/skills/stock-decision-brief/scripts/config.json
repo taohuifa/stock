@@ -1,0 +1,51 @@
+{
+  "_note": "打分模型的可执行参数。docs/10-signal-scoring.md 描述规则，本文件是阈值唯一可执行源；改阈值须同步 docs/10 并跑 run.py --selftest。",
+  "universe": {
+    "hk": [
+      {"code": "hk02513", "name": "智谱", "tag": "港股 · AI 模型", "bench": "hkHSTECH", "kind": "hk"},
+      {"code": "hk00100", "name": "MINIMAX-W", "tag": "港股 · AI 模型", "bench": "hkHSTECH", "kind": "hk"},
+      {"code": "hk01810", "name": "小米集团-W", "tag": "港股 · 终端硬件", "bench": "hkHSTECH", "kind": "hk"},
+      {"code": "hk00700", "name": "腾讯控股", "tag": "港股 · 互联网平台", "bench": "hkHSTECH", "kind": "hk"},
+      {"code": "hk00005", "name": "汇丰控股", "tag": "港股 · 银行", "bench": "hkHSI", "kind": "bank"}
+    ],
+    "us": [
+      {"code": "usIXIC", "name": "纳斯达克综合指数", "tag": "美股 · 指数", "bench": "usINX", "kind": "usidx"},
+      {"code": "usNVDA.OQ", "name": "英伟达", "tag": "美股 · AI 算力", "bench": "usIXIC", "kind": "us"},
+      {"code": "usGOOGL.OQ", "name": "谷歌-A", "tag": "美股 · 互联网平台", "bench": "usIXIC", "kind": "us"}
+    ],
+    "context": ["hkHSI", "hkHSTECH", "hkHSCEI", "usIXIC", "usINX", "usNDX", "usDJI"]
+  },
+  "weights": {
+    "hk":    {"F1": 0.25, "F2": 0.25, "F3": 0.15, "F4": 0.15, "F5": 0.10, "F6": 0.10},
+    "bank":  {"F1": 0.25, "F2": 0.25, "F3": 0.15, "F4": 0.15, "F5": 0.10, "F6": 0.10},
+    "us":    {"F1": 0.25, "F2": 0.20, "F3": 0.15, "F4": 0.15, "F5": 0.10, "F6": 0.15},
+    "usidx": {"F1": 0.25, "F2": 0.20, "F3": 0.15, "F4": 0.15, "F5": 0.00, "F6": 0.25}
+  },
+  "factor_names": {
+    "hk":    {"F1": "价格结构", "F2": "资金流", "F3": "南向资金", "F4": "技术面", "F5": "卖空", "F6": "外盘与催化"},
+    "bank":  {"F1": "价格结构", "F2": "资金流", "F3": "南向资金", "F4": "技术面", "F5": "卖空", "F6": "利率链"},
+    "us":    {"F1": "价格结构", "F2": "量能", "F3": "盘后", "F4": "技术面", "F5": "评级变化", "F6": "宏观与催化"},
+    "usidx": {"F1": "价格结构", "F2": "量能", "F3": "盘后/期货", "F4": "技术面", "F5": "评级变化", "F6": "宏观与催化"}
+  },
+  "thresholds": {
+    "flat_band_pct": {"index_bank": 0.5, "stock": 1.0},
+    "F1": {"strong_chg": 2.0, "strong_rel": 1.0, "hi_pos": 0.7, "lo_pos": 0.3, "flat_chg": 0.5, "giveback": 5.0},
+    "F2": {"strong": 3.0, "weak": 0.5},
+    "F2us": {"vr_strong": 1.5, "flat_chg": 0.5},
+    "F3": {"cover_strong": 1.5, "same_dir_strong_pct": 3.0, "market_big": 50.0},
+    "F3us": {"strong": 2.0, "weak": 0.5},
+    "F4": {"rsi_os": 20, "rsi_ob": 80, "j_os": 0, "j_ob": 100},
+    "F5": {"strong_pp": 5.0, "weak_pp": 2.0, "high_abs": 30.0},
+    "F5us": {"strong": 5, "weak": 2},
+    "F6": {"strong_pct": 2.0, "weak_pct": 0.8}
+  },
+  "conclusion": {"dir_gate": 0.25, "agree_gate": 0.6, "full_strength_S": 0.6},
+  "confidence": {"wD": 0.7, "wC": 0.3,
+    "sharp_w": 0.6, "sharp_C_w": 0.4,
+    "discounts": {"incomplete_C": [0.7, 0.95], "big_move": 0.95, "event": 0.90, "range_conclusion": 0.96},
+    "big_range_pct": 15, "big_chg_pct": 10, "big_10d_pct": 30,
+    "bands": [[75, "高"], [55, "中"], [40, "低"], [0, "信号不足"]]
+  },
+  "calibration": {"min_samples": 60, "min_per_class": 8, "l2": 0.01, "iters": 400, "lr": 0.2},
+  "time": {"hk_final_after": "16:10", "us_final_after_next_day": "05:15"}
+}
