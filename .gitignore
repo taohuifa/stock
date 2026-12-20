@@ -1,0 +1,8 @@
+
+# 忽略流水记录
+.workbuddy/memory
+reports/**
+
+# 忽略所有临时文件
+**/tmp/**
+
