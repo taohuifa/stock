@@ -218,7 +218,7 @@ schema 只有 `code` / `codes` / `date`。**南向因子（F3，权重 15%）无
 4. **卖空序列做日期重对齐校验**：逐月比对 `fund_short.ClosePrice` 与 `fund_flow.ClosePrice`；对不上的月份**整段丢弃**或标记 `short_valid=0`，绝不静默保留。
 5. **最近端 N 根做一致性校验**：与 `data_quote.prev_close` 比对，剔除重复行（`usNVDA` 12/11 类问题）。
 6. **南向因子先置空**，字段保留并在文档标注缺失原因。
-7. 落盘到 `.workbuddy/training/panel_daily.csv`，**与 `raw_inputs.csv`（原输入事实源）完全隔离**，不覆盖。
+7. 落盘到 `training/panel_daily.csv`，**与 `raw_inputs.csv`（原输入事实源）完全隔离**，不覆盖。
 
 **验收**：任意抽 20 个 `(code, trade_date)`，三方（`data_quote` / `data_fund_flow` / `data_kline` 反算）价格一致率 100%；`short_valid` 覆盖率 ≥ 90% 或明确丢弃。
 
@@ -498,7 +498,7 @@ schema 只有 `code` / `codes` / `date`。**南向因子（F3，权重 15%）无
 > **新增文件（全部为新建，无覆盖）**：
 > - `.workbuddy/tmp/ret1211/band_shadow.py`（影子脚本）
 > - `.workbuddy/tmp/ret1211/usIXIC_seed.csv`（纳指种子，`docs/02` 已记录 CLI 通道不可用，走 MCP `data_kline` 转录 135 根）
-> - `.workbuddy/training/shadow_band_log.csv`（影子日志，**新建派生表**，与 `raw_inputs.csv` 事实源隔离）
+> - `training/shadow_band_log.csv`（影子日志，**新建派生表**，与 `raw_inputs.csv` 事实源隔离）
 
 ### 11.1 口径与纪律
 
@@ -612,7 +612,7 @@ P(看涨)     = 1 − σ(τ1 − β·S)
 
 - 单元 = **`(code, trade_date)` 逐日一行**。
 - **现有 `raw_inputs.csv` 不能用**：344 行 / 43 run / **每 run 恒 8 行截面**，独立样本仅 40 条 / 10 目标日（§2.3）。直接训练 = 把 10 个目标日当 10 个时间步的伪样本。
-- 需新建 `panel_daily.csv`，落 `.workbuddy/training/`，**与 `raw_inputs.csv` 事实源隔离**。
+- 需新建 `panel_daily.csv`，落 `training/`，**与 `raw_inputs.csv` 事实源隔离**。
 - 可用样本量（§11.2 实测）：腾讯 1299 / 汇丰 1290 / 英伟达 1208 / 谷歌 1207 / 小米 252 / 智谱 228 / MINIMAX 227 / **纳指 134**。
 
 #### (3) 特征集（分五层，标注可得性）
@@ -702,7 +702,7 @@ P(看涨)     = 1 − σ(τ1 − β·S)
 
 ### 13.2 重新创建训练数据面板
 
-`build_panel.py` → `.workbuddy/training/panel_daily.csv`，**与 `raw_inputs.csv` 事实源隔离**（后者每 run 恒 8 行截面，不能作逐日训练面板）。
+`build_panel.py` → `training/panel_daily.csv`，**与 `raw_inputs.csv` 事实源隔离**（后者每 run 恒 8 行截面，不能作逐日训练面板）。
 
 - 单元 `(code, date)`；**5291 行 × 26 列**（21 特征 + `code/name/kind/date` + `y`）、**1301 个全局交易日**、**2021-11-03 ~ 2026-12-09**。
 - 7 只标的（**纳指排除**：仅 300 根 / 约 1.2 年，与其余 1200+ 根异质性太强，且 §11.3 已判定其回溯覆盖率 64.3% 不可用）：智谱 227、MINIMAX 226、小米 251、腾讯 1298、汇丰 1289、英伟达 1207、谷歌 1206 行。

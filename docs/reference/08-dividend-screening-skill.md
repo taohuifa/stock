@@ -10,7 +10,7 @@
 | 技能本体 | `C:\Users\yutazhuang\.workbuddy\skills\quality-dividend-screening\` |
 | 分发包 | `J:\temp\stock\.workbuddy\dist\quality-dividend-screening.skill`（40,730 bytes，zip） |
 | 版本 | 1.0.0，2026-11-16 |
-| 上一轮实盘研报 | `reports/2026-11-13-A股高股息长周期分红选股.html` |
+| 上一轮实盘研报 | `reports/screening/2026-11-13-A股高股息长周期分红选股.html` |
 
 ## 2. 网上方法论调研结论（摘要，出处见 `references/screening-framework.md`）
 

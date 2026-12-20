@@ -22,17 +22,21 @@
 ```
 J:/temp/stock/
 ├── AGENTS.md          # 工作区唯一入口：流程与目录指引（不含具体指标）
-├── docs/              # 全部规范、经验、方法与用户习惯（单一事实源）
-│   ├── README.md      # 文档索引与维护规则
-│   ├── 05-user-focus.md          # ① 用户关注点与自检红线（必读）
-│   ├── 10-signal-scoring.md      # ② 打分模型：因子/权重/判据/置信度（必读）
-│   ├── 03-conclusion-discipline.md # ③ 结论落档纪律（必读）
-│   └── 01/02/04/06/07/09/11–18   # 流程、数据通道、版式、踩坑、分析方法、评估复盘
-├── reports/           # 全部交付报告（每日双文件，唯一存放位置）
+├── docs/              # 全部规范、经验、方法与用户习惯（单一事实源），按类别分层
+│   ├── README.md      # 文档索引与维护规则（一屏）
+│   ├── CHANGELOG.md   # 逐期版本流水（按时间倒序，从 README 拆出）
+│   ├── spec/          # 现行规范 01–07 / 09 / 10（含必读 05 → 10 → 03）
+│   ├── review/        # 评估与复盘 11–18（非现行规范，不改模型阈值）
+│   ├── reference/     # 专题索引 08（高股息选股技能包交付记录）
+│   └── learnings/     # 学习台账（LEARNINGS / ERRORS / FEATURE_REQUESTS）
+├── training/          # 训练数据与面板（原输入 / 派生表 / 影子日志 / 无损快照）
+├── reports/           # 全部交付报告（唯一存放位置，按内容分类）
+│   ├── daily/         # 每日财经晨报（主+补充说明）与早期收盘报
+│   ├── screening/     # A 股高股息选股研报
+│   └── research/      # 模型测试 / 量化训练 / 巡检评估报告
 └── .workbuddy/        # 内部工作区（不交付）
     ├── memory/        # 项目记忆与当日日志
     ├── automations/   # 定时任务执行流水
-    ├── training/      # 训练面板 / 影子日志 / 原输入快照
     ├── tmp/           # 每期取数脚本与原始数据（一次性）
     └── dist/          # 技能包分发产物
 ```
@@ -68,7 +72,7 @@ python run.py --out J:/temp/stock/.workbuddy/tmp/newsNNN
 
 ## 五、打分模型 (Scoring Model)
 
-单一事实源：`docs/10-signal-scoring.md`。
+单一事实源：`docs/spec/10-signal-scoring.md`。
 
 | 因子 | 港股 | 汇丰 | 美股 |
 |---|---|---|---|
@@ -88,7 +92,7 @@ python run.py --out J:/temp/stock/.workbuddy/tmp/newsNNN
 
 ## 六、交付物 (Deliverables)
 
-每日两文件，命名 `reports/{DATE}-财经晨报.html` 与 `reports/{DATE}-财经晨报-补充说明.html`，全内联（0 script / iframe / link / img），相对路径互链。
+每日两文件，命名 `reports/daily/{DATE}-财经晨报.html` 与 `reports/daily/{DATE}-财经晨报-补充说明.html`，全内联（0 script / iframe / link / img），相对路径互链。
 
 | 文件 | 角色 | 内容 |
 |---|---|---|
@@ -104,9 +108,9 @@ python run.py --out J:/temp/stock/.workbuddy/tmp/newsNNN
 - **每次必拉最新数据**：含同日重复触发、追问、质疑复核，禁止沿用上一轮读数下结论。
 - **复查前移**：复查发生在给结论之前，不是写完报告之后；交付物是唯一结论，禁止「报告一版、口头一版」。
 - **新经验回写**：每期新坑按主题追加到对应 `docs/` 文档并标更新日期，同时写当日 memory；历史经验保留不删。
-- **报告一律进 `reports/`**；根目录只保留 `AGENTS.md`、`docs/`、`reports/` 与 `.workbuddy/`（本 README 为项目入口，例外）。
+- **报告一律进 `reports/` 并按内容归子目录**（`daily/` 晨报双文件、`screening/` 选股、`research/` 评估/巡检），不再平铺在根；根目录只保留 `AGENTS.md`、`docs/`、`reports/`、`training/` 与 `.workbuddy/`（本 README 为项目入口，例外）。
 
-`docs/11–18` 为评估 / 复盘文档（方法论、资金流实证、周期、命中率核算、ML 可行性等），**非现行规范**，不改模型阈值，供质疑与升级时查证。
+`docs/review/`（11–18）为评估 / 复盘文档（方法论、资金流实证、周期、命中率核算、ML 可行性等），**非现行规范**，不改模型阈值，供质疑与升级时查证；`docs/learnings/` 是学习台账收件箱，固化后的规则在 `spec/`，两者不复制正文。
 
 ## 八、免责声明 (Disclaimer)
 

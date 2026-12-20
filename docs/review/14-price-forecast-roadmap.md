@@ -39,7 +39,7 @@
 | `calibration.json`（**当前值**，阶段 1 后） | `enabled=false`、**`n_samples=22`**（跌11/震4/涨7）、独立 22 / 缺 `S` **0**、`sample_source=raw_inputs.csv + replayed_scores.csv` | 脚本目录 |
 | `calibration.json`（P0 当时，仅历史对照） | `n_samples=18`（跌9/震2/涨7）、缺 `S` 4；10:25 补齐重放后已由上行取代，**不是当前值** | `14` §2.3 留痕 |
 | `config.json :: calibration` | `min_samples=60`、`min_per_class=8`、`l2=0.01`、`iters=400`、`lr=0.2` | 脚本目录 |
-| 原输入事实源 `raw_inputs.csv` | **208 行 / 98 列 / 26 个 run_id** | `.workbuddy/training/` |
+| 原输入事实源 `raw_inputs.csv` | **208 行 / 98 列 / 26 个 run_id** | `training/` |
 | 其中 `final=1` | 98 行；但按 `(code, q_date, target)` 去重后仅 **34 个独立组合** | 同上 |
 | 其中实况齐备（`actual_chg` + `actual_label` 非空） | **未去重 52 行**（跌 22 / 震 12 / 涨 18）；**去重后 22 行**（跌 11 / 震 4 / 涨 7） | 同上 |
 | 去重 22 行按 `kind` | `us` 12 / `hk` 8 / `bank` 2；另有 12 个独立组合因 K 线缺口 / 目标日未收盘未回填 | 同上 |

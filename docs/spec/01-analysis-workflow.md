@@ -7,13 +7,13 @@
 
 ## 0. 前置检查（动手取数前）
 
-1. **读规范**：按 `AGENTS.md` §2 顺序读 `docs/`，其中 `05-user-focus.md` 与 `03-conclusion-discipline.md` 不可跳过。
+1. **读规范**：按 `AGENTS.md` §2 顺序读 `docs/`，其中 `spec/05-user-focus.md` 与 `spec/03-conclusion-discipline.md` 不可跳过。
 2. **交易日结构双查**（历史多次踩坑）：
    - A 股：`westock data_trade_calendar`
    - 港股：neodata 查「香港交易所 X 日是否为交易日」
    - 必须确认「港股开市 / A 股开市 / 港股通南向是否开通」**三者状态**。曾出现「有交易、无南向」连续 3–4 个交易日，此时全文第一变量是南向断流，须写进页首 notice。
    - 周末/节假日版一律改面向「下一个共同交易日」，行情取上一交易日收盘，显式写「非盘中快照」。
-3. **同日重复触发判定**：先 `ls -la reports/{DATE}-财经晨报.html` 看 mtime，按 §3 三分法处置，**不要无条件重跑整条管线**。
+3. **同日重复触发判定**：先 `ls -la reports/daily/{DATE}-财经晨报.html` 看 mtime，按 §3 三分法处置，**不要无条件重跑整条管线**。
 4. **凭证探测**：先跑一条 neodata 探测查询；返回 `TOKEN_EXPIRED` / `TOKEN_MISSING` 立即 `connect_cloud_service` 取 tempToken + `--save-token`，再跑批量。凭证常跨不过夜。
 
 ## 1. 取数
@@ -26,7 +26,7 @@
 - 正常现象：港股维度部分查询返回空 `docRecall`、香港地产专项 7 组仅命中 1 条。写进缺口声明，**不用内地地产数据凑数**。
 
 ### 1.2 westock 六接口（当期标的 + 指数，一次批量）
-`data_quote` / `data_fund_flow` / `data_technical` / `data_fund_short` / `data_south_holding` / `data_rating`，均支持 `codes` 批量（rating 需单码）。**2026-11-23 起固定标的 8 只**（港股 5 只＝智谱 / MiniMax / 小米 / 腾讯 / 汇丰控股，美股 3 只＝纳指 / 英伟达 / 谷歌），见 `02` §1。汇丰属银行股，另需 `data_profile` / `data_dividend` / `data_consensus` / `data_notice` / `data_finsearch` 补基本面（结构化财报为空时按 `data_finance` 接口提示改走公告与原文检索，禁止改 type/fields 重试）。详见 `02-data-channels.md`。
+`data_quote` / `data_fund_flow` / `data_technical` / `data_fund_short` / `data_south_holding` / `data_rating`，均支持 `codes` 批量（rating 需单码）。**2026-11-23 起固定标的 8 只**（港股 5 只＝智谱 / MiniMax / 小米 / 腾讯 / 汇丰控股，美股 3 只＝纳指 / 英伟达 / 谷歌），见 `02` §1。汇丰属银行股，另需 `data_profile` / `data_dividend` / `data_consensus` / `data_notice` / `data_finsearch` 补基本面（结构化财报为空时按 `data_finance` 接口提示改走公告与原文检索，禁止改 type/fields 重试）。详见 `spec/02-data-channels.md`。
 
 ### 1.3 定向新闻与快讯
 - `data_news_search`（近 7 天、带原文 URL）：**用单关键词**，多词组合命中率极低。
@@ -71,7 +71,7 @@
 
 - 每只个股卡字段：盘中区间/前收、成交额/量比/换手、委比、资金流（主力/散户/合计）、技术（MACD 柱/DIF/RSI6/KDJ J）、BOLL 三轨、估值、官方卖空、南向持仓、机构评级、区间涨跌、研判、条件化观察。
 - 三档概率（涨/平/跌，合计 100%）必须是**方向分布，不是点预测**，附免责声明。
-- **落档前必跑「四问」并显式写出权重** → 见 `03-conclusion-discipline.md`。
+- **落档前必跑「四问」并显式写出权重** → 见 `spec/03-conclusion-discipline.md`。
 - 组合视角单独写一段：当期标的在同一条现金流链上的位置（受益端 / 受损端），以及次日逐只要问的「哪一种结构先被打破」。**8 只中含银行股时须单列「利率 / 信用 / 股息」这条与 AI 资本开支链不同的第二条链**，不得把汇丰硬塞进「用 AI 的 vs 造 AI 的」框架。
 - 上期三档 vs 实况落档的**校准表**建议每期做，发现哪一档被系统性低估。
 
@@ -102,8 +102,8 @@
 
 ## 8. 校验与交付
 
-- 校验清单见 `04-report-spec.md` §3（html.parser / div 配平 / CSS 括号 / 裸 `&` / 外链资源为 0 / 非 http href 为 0 /「所以呢：所以呢：」为 0）。
-- 交付：`present_files` 展示 `reports/{DATE}-财经晨报.html`；对话只给一句摘要 + 路径。
+- 校验清单见 `spec/04-report-spec.md` §3（html.parser / div 配平 / CSS 括号 / 裸 `&` / 外链资源为 0 / 非 http href 为 0 /「所以呢：所以呢：」为 0）。
+- 交付：`present_files` 展示 `reports/daily/{DATE}-财经晨报.html`；对话只给一句摘要 + 路径。
 - 无内联 JS 时无需 `node --check`；若有，`node --check` 通过才算完成。
 
 ## 9. 记忆回写
@@ -111,4 +111,4 @@
 1. 追加 `.workbuddy/memory/YYYY-MM-DD.md`（当日日志，append-only）。
 2. 向 `.workbuddy/automations/automation-1788871447907/memory.md` 写**简短高层摘要**（不写全文）：处置方式、产物大小与结构、抓取统计、主线、四股与三档、新增经验。
 3. 长期约定 / 用户偏好写 `.workbuddy/memory/MEMORY.md` 并同步 `docs/` 指针。
-4. 新踩的坑按主题追加到 `06-incident-lessons.md`。
+4. 新踩的坑按主题追加到 `spec/06-incident-lessons.md`。

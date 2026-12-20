@@ -262,7 +262,7 @@ Ap     = max(0, (A − 0.5)/0.5)           # 因子一致度：仅披露，不�
 
 ### 9.1 数据分层
 
-| 层 | 文件（均在 `{workspace}/.workbuddy/training/`） | 性质 |
+| 层 | 文件（均在 `{workspace}/training/`） | 性质 |
 |---|---|---|
 | **原输入（事实源）** | `raw/{run_id}.json` | 每期完整 `snapshot.json` + 人工输入（全市场南向定值 / 催化 / 事件 / 休市）+ 捕获时点，**无损** |
 | **原输入扁平表** | `raw_inputs.csv` | 98 列 / 每期 8 行，**不含任何打分结果**；UTF-8 BOM、Excel 可直接打开 |
