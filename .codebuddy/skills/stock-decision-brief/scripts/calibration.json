@@ -5,46 +5,46 @@
  "tau0": -0.5,
  "tau1": 0.5,
  "l2": 0.01,
- "n_samples": 40,
+ "n_samples": 52,
  "min_samples": 60,
  "min_per_class": 8,
  "class_counts": {
-  "看跌": 18,
-  "震荡": 10,
-  "看涨": 12
+  "看跌": 20,
+  "震荡": 12,
+  "看涨": 20
  },
  "brier": null,
  "brier_baseline": null,
  "ece": null,
  "reliability": [],
  "sample_source": "raw_inputs.csv + replayed_scores.csv",
- "n_independent": 47,
- "n_without_S": 7,
+ "n_independent": 52,
+ "n_without_S": 0,
  "by_kind": {
   "us": {
-   "n": 20,
+   "n": 22,
    "labels": {
-    "看跌": 10,
-    "震荡": 5,
+    "看跌": 11,
+    "震荡": 6,
     "看涨": 5
    },
    "gate_ok": false
   },
   "hk": {
-   "n": 16,
+   "n": 24,
    "labels": {
-    "看跌": 6,
+    "看跌": 7,
     "震荡": 4,
-    "看涨": 6
+    "看涨": 13
    },
    "gate_ok": false
   },
   "bank": {
-   "n": 4,
+   "n": 6,
    "labels": {
     "看跌": 2,
-    "震荡": 1,
-    "看涨": 1
+    "震荡": 2,
+    "看涨": 2
    },
    "gate_ok": false
   }

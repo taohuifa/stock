@@ -16,3 +16,6 @@ CODEBUDDY.local.md
 # 训练目录：入库事实源与模型代码，忽略一次性取数缓存
 training/models/shared-inputs/
 
+
+# 文档类(决策后再入库)
+docs/**
