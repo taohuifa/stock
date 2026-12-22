@@ -20,7 +20,7 @@
 | `reports/daily/` | 每日财经晨报主报告 + 补充说明（相对路径互链，必须同目录）、早期收盘报 | `docs/spec/04-report-spec.md` §7/§10 |
 | `reports/screening/` | A 股高股息选股研报 | `docs/reference/08-dividend-screening-skill.md` |
 | `reports/research/` | 模型测试 / 量化训练 / 巡检评估报告 | — |
-| `training/` | 训练数据与面板（原输入事实源 / 派生表 / 影子日志 / 无损快照） | `docs/spec/10-signal-scoring.md` §9 |
+| `training/` | 训练数据与面板（原输入事实源 / 派生表 / 影子日志 / 无损快照）；`dim-viewer/` 为只读维度巡检工具 | `docs/spec/10-signal-scoring.md` §9；`training/dim-viewer/README.md` |
 | `.codebuddy/skills/` | **双平台共享技能层**（WorkBuddy 与 CodeBuddy 都读项目级 `.codebuddy/`）；`stock-decision-brief` 为指向用户级 skill 的目录联接，单一事实源不复制 | 本文件 §2 |
 | `.workbuddy/tmp/` | 每期取数脚本与原始数据（一次性，不进交付）；160 个 `news*` 目录中 **107 个原输入快照只此一份**，清理前必须出清单确认 | `.workbuddy/tmp/README.md`；`docs/spec/01-analysis-workflow.md` |
 | `.workbuddy/memory/` | 项目长期记忆与当日日志 | `docs/README.md` |

@@ -389,7 +389,7 @@ def combine(factors, w, caps_ctx):
         why.append("大幅波动（振幅/涨跌/10日）→ ×%.2f" % dcfg["big_move"])
     if caps_ctx["event"]:
         disc *= dcfg["event"]
-        why.append("下一交易日前有重大事件（%s）→ ×%.2f" % (caps_ctx["event"], dcfg["event"]))
+        why.append("当天有重大事件（%s）→ ×%.2f" % (caps_ctx["event"], dcfg["event"]))
     if concl == "震荡":
         disc *= dcfg["range_conclusion"]
         why.append("震荡结论（多空互抵不排除单边突破）→ ×%.2f" % dcfg["range_conclusion"])

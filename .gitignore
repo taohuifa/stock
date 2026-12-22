@@ -11,6 +11,7 @@ reports/**
 
 # 双平台私有配置（不进版本库）
 .codebuddy/settings.local.json
+.codebuddy/anchor-probe.local.json
 CODEBUDDY.local.md
 
 # 训练目录：入库事实源与模型代码，忽略一次性取数缓存

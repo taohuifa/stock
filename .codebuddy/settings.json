@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/yutazhuang/miniforge3/python.exe\" \"j:/temp/stock/.codebuddy/hooks/anchor-probe.py\" pre"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/yutazhuang/miniforge3/python.exe\" \"j:/temp/stock/.codebuddy/hooks/anchor-probe.py\" pre"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/yutazhuang/miniforge3/python.exe\" \"j:/temp/stock/.codebuddy/hooks/anchor-probe.py\" post"
+          }
+        ]
+      }
+    ]
+  }
+}
